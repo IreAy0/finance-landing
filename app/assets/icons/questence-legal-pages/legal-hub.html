@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Questence — Legal Hub</title>
+  <style>
+:root {
+  --q-primary: #1f6feb;
+  --q-accent: #12b886;
+  --q-bg: #f7f9fc;
+  --q-card: #ffffff;
+  --q-text: #0b1220;
+  --q-muted: #5b667a;
+  --q-border: #e6e9f0;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"; color: var(--q-text); background: var(--q-bg); }
+a { color: var(--q-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { width: min(1040px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 54px; }
+.topbar {
+  background: linear-gradient(135deg, rgba(31,111,235,0.10), rgba(18,184,134,0.10));
+  border-bottom: 1px solid var(--q-border);
+}
+.brandrow { display:flex; align-items:center; justify-content:space-between; gap: 16px; padding: 18px 0; }
+.logo {
+  display:flex; align-items:center; gap: 12px;
+}
+.mark {
+  width: 38px; height: 38px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--q-primary), var(--q-accent));
+  box-shadow: 0 10px 24px rgba(31,111,235,0.18);
+}
+.brandname { font-weight: 800; letter-spacing: -0.02em; }
+.tagline { color: var(--q-muted); font-size: 13px; margin-top: 2px; }
+.nav {
+  display:flex; flex-wrap: wrap; gap: 10px;
+}
+.nav a {
+  display:inline-flex; align-items:center; gap: 8px;
+  padding: 10px 12px; border: 1px solid var(--q-border);
+  border-radius: 999px; background: rgba(255,255,255,0.6);
+  color: var(--q-text); font-weight: 600; font-size: 13px;
+}
+.nav a.active {
+  border-color: rgba(31,111,235,0.35);
+  background: rgba(31,111,235,0.08);
+  color: var(--q-primary);
+}
+.hero {
+  padding: 20px 0 8px;
+}
+.h1 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.12; margin: 0; letter-spacing: -0.03em; }
+.subtitle { margin: 10px 0 0; color: var(--q-muted); font-size: 15px; line-height: 1.6; max-width: 75ch; }
+
+.card {
+  margin-top: 18px;
+  background: var(--q-card);
+  border: 1px solid var(--q-border);
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(11,18,32,0.06);
+  overflow: hidden;
+}
+.section {
+  padding: 22px 22px;
+  border-top: 1px solid var(--q-border);
+}
+.section:first-child { border-top: none; }
+.h2 { margin: 0 0 10px; font-size: 18px; letter-spacing: -0.01em; }
+.p { margin: 0 0 12px; color: var(--q-text); line-height: 1.7; }
+.small { color: var(--q-muted); font-size: 13px; line-height: 1.6; }
+.ul { margin: 10px 0 0; padding-left: 18px; }
+.ul li { margin: 6px 0; line-height: 1.6; }
+.kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12px;
+  background: #f1f4f9;
+  border: 1px solid var(--q-border);
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 900px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+.callout {
+  background: rgba(18,184,134,0.08);
+  border: 1px solid rgba(18,184,134,0.22);
+  border-radius: 14px;
+  padding: 14px 14px;
+}
+.callout.warn {
+  background: rgba(31,111,235,0.07);
+  border-color: rgba(31,111,235,0.22);
+}
+.footer {
+  margin-top: 22px;
+  color: var(--q-muted);
+  font-size: 13px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap: 10px;
+}
+.footer .links { display:flex; gap: 12px; flex-wrap: wrap; }
+.printnote {
+  margin-top: 12px;
+  color: var(--q-muted);
+  font-size: 12px;
+}
+@media print {
+  .topbar, .nav, .printnote { display:none !important; }
+  body { background: white; }
+  .card { box-shadow:none; border-color:#ddd; }
+  .container { width: 100%; margin: 0; padding: 0; }
+}
+
+/* Tabs */
+.tabs {
+  margin-top: 18px;
+  background: rgba(255,255,255,0.75);
+  border: 1px solid var(--q-border);
+  border-radius: 16px;
+  padding: 10px;
+  display:flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tabbtn{
+  appearance:none;
+  border: 1px solid var(--q-border);
+  background: rgba(255,255,255,0.8);
+  color: var(--q-text);
+  padding: 10px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.tabbtn[aria-selected="true"]{
+  border-color: rgba(31,111,235,0.35);
+  background: rgba(31,111,235,0.10);
+  color: var(--q-primary);
+}
+.tabpanel{ display:none; }
+.tabpanel.active{ display:block; }
+.hubmeta{
+  margin-top: 12px;
+  display:flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items:center;
+  justify-content: space-between;
+}
+.searchbox{
+  display:flex;
+  gap: 8px;
+  align-items:center;
+  flex: 1 1 320px;
+}
+.searchbox input{
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--q-border);
+  background: rgba(255,255,255,0.9);
+  outline: none;
+}
+.badges{
+  display:flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--q-border);
+  background: rgba(255,255,255,0.65);
+  font-size: 12px;
+  color: var(--q-muted);
+}
+.highlight{
+  background: rgba(18,184,134,0.18);
+  border-radius: 6px;
+  padding: 0 2px;
+}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container" style="padding-bottom: 10px;">
+      <div class="brandrow">
+        <div class="logo" aria-label="Questence">
+          <div class="mark" aria-hidden="true"></div>
+          <div>
+            <div class="brandname">Questence</div>
+            <div class="tagline">Learning • Collaboration • Intelligence Sharing</div>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Legal navigation">
+          <a href="legal-hub.html" class="active">Legal Hub</a>
+          <a href="legal.html">Legal</a>
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="honour-code.html">Honour Code</a>
+        </nav>
+      </div>
+
+      <div class="hero">
+        <h1 class="h1">Legal Hub</h1>
+        <p class="subtitle">A single, tabbed view of Legal, Terms of Use, Privacy Policy, and Honour Code for Questence users — with Nigeria jurisdiction and institution-specific clauses.</p>
+
+        <div class="tabs" role="tablist" aria-label="Legal Hub tabs">
+          <button class="tabbtn" role="tab" aria-selected="true" aria-controls="panelLegal" id="tabLegal">Legal</button>
+          <button class="tabbtn" role="tab" aria-selected="false" aria-controls="panelTerms" id="tabTerms">Terms</button>
+          <button class="tabbtn" role="tab" aria-selected="false" aria-controls="panelPrivacy" id="tabPrivacy">Privacy</button>
+          <button class="tabbtn" role="tab" aria-selected="false" aria-controls="panelHonour" id="tabHonour">Honour Code</button>
+        </div>
+
+        <div class="hubmeta">
+          <div class="searchbox" aria-label="Search within current tab">
+            <input id="hubSearch" type="search" placeholder="Search within current tab (e.g., NDPA, Cybercrimes, certificate, confidentiality)..." />
+            <button class="tabbtn" id="hubClear" type="button" title="Clear search">Clear</button>
+          </div>
+          <div class="badges" aria-label="Meta badges">
+            <span class="badge">Last updated: January 03, 2026</span>
+            <span class="badge">Jurisdiction: Nigeria</span>
+            <span class="badge">Hash links: #legal • #terms • #privacy • #honour</span>
+          </div>
+        </div>
+        <p class="small" id="hubStatus" aria-live="polite" style="margin-top:8px;"></p>
+
+        <p class="printnote">Tip: Use your browser’s <span class="kbd">Print</span> command to save the currently visible tab as a PDF for audit/compliance records.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="panelLegal" role="tabpanel" aria-labelledby="tabLegal" class="tabpanel active">
+      <div class="card">
+        <section class="section">
+  <h2 class="h2">1. Legal Status of the Platform</h2>
+  <p class="p">Questence is a digital learning, collaboration, and knowledge-sharing platform designed for individuals, organisations, and institutions. The platform provides tools for learning delivery, collaboration, intelligence sharing, certification support, and institutional training management.</p>
+  <p class="p">Questence does <strong>not</strong> replace statutory regulators, professional bodies, accreditation authorities, or courts.</p>
+</section>
+
+<section class="section">
+  <h2 class="h2">2. Applicable Laws (Nigeria)</h2>
+  <p class="p">Use of the platform is subject to applicable Nigerian laws and regulations, including (where relevant):</p>
+  <ul class="ul">
+    <li>The Constitution of the Federal Republic of Nigeria (1999, as amended)</li>
+    <li>Nigerian Data Protection Act (NDPA) 2023</li>
+    <li>Cybercrimes (Prohibition, Prevention, etc.) Act 2015</li>
+    <li>Nigerian Copyright Act 2022</li>
+    <li>Companies and Allied Matters Act (CAMA) 2020</li>
+    <li>Evidence Act 2011 (as amended)</li>
+    <li>Sector-specific regulations applicable to your institution and industry</li>
+  </ul>
+  <div class="callout warn" style="margin-top: 14px;">
+    <p class="p" style="margin:0;"><strong>Note:</strong> Where your institution’s internal policies impose stricter requirements than these pages, your institution’s policies apply in addition to these platform terms.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="h2">3. Jurisdiction</h2>
+  <p class="p">All legal matters arising from the use of Questence shall be governed by the laws of the Federal Republic of Nigeria and subject to the jurisdiction of Nigerian courts, unless otherwise agreed in writing with an institutional client.</p>
+</section>
+
+<section class="section">
+  <h2 class="h2">4. Limitation of Legal Advice</h2>
+  <p class="p">Content provided on Questence, including courses, policy documents, templates, and guidance materials, is for <strong>educational and informational purposes only</strong> and does not constitute legal, financial, or professional advice unless expressly stated.</p>
+</section>
+
+<section class="section">
+  <h2 class="h2">5. Institution-Specific Clauses</h2>
+  <div class="grid">
+    <div class="callout">
+      <h3 class="h2" style="margin:0 0 8px;">Government (MDAs, Legislatures, Public Service)</h3>
+      <p class="p">Use of Questence by government institutions shall align with the Constitution, public service rules, and applicable circulars. Questence acts as a technology service provider and does not issue directives on behalf of any institution. Official approvals and decisions remain subject to lawful internal processes.</p>
+      <p class="small">Classified/restricted information must not be uploaded unless explicitly authorised under applicable laws and internal policy.</p>
+    </div>
+    <div class="callout">
+      <h3 class="h2" style="margin:0 0 8px;">Education & Training Institutions</h3>
+      <p class="p">Questence provides delivery, administration, and record-keeping tools. Academic authority, curriculum ownership, and certification remain with the institution. Certificates and diplomas issued through Questence are awarded in the name of the institution (unless otherwise stated in writing).</p>
+      <p class="small">Institutions manage academic appeals, grading rules, and disciplinary processes.</p>
+    </div>
+    <div class="callout">
+      <h3 class="h2" style="margin:0 0 8px;">Corporate & Private Sector</h3>
+      <p class="p">Questence supports internal learning and knowledge sharing. Corporate policies, employment contracts, and HR rules remain authoritative. The platform does not replace statutory compliance obligations applicable to the organisation.</p>
+      <p class="small">Organisations control content ownership, user permissions, and training requirements.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="h2">6. Contact</h2>
+  <p class="p">For compliance, privacy, or legal enquiries related to platform use, contact your institutional administrator or the Questence support channel designated for your deployment.</p>
+</section>
+      </div>
+    </div>
+
+    <div id="panelTerms" role="tabpanel" aria-labelledby="tabTerms" class="tabpanel">
+      <div class="card">
+        <section class="section">
+  <h2 class="h2">1. Acceptance of Terms</h2>
+  <p class="p">By accessing or using Questence, you agree to these Terms of Use. If you do not agree, you must discontinue use of the platform.</p>
+</section>
+
+<section class="section">
+  <h2 class="h2">2. Eligibility</h2>
+  <p class="p">Users must be at least 18 years old, or have lawful authority / institutional permission to use the platform.</p>
+</section>
+
+<section class="section">
+  <h2 class="h2">3. User Accounts & Responsibilities</h2>
+  <ul class="ul">
+    <li>You are responsible for maintaining the confidentiality of your login credentials.</li>
+    <li>You are responsible for activities conducted under your account.</li>
+    <li>You must provide accurate, lawful, and current information where required.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2 class="h2">4. Permitted Use</h2>
+  <p class="p">You may use Questence to access learning materials, join meetings, participate in discussions, complete assessments, and collaborate in line with your role and permissions.</p>
+</section>
+
+<section class="section">
+  <h2 class="h2">5. Prohibited Use</h2>
+  <p class="p">You must not:</p>
+  <ul class="ul">
+    <li>Upload unlawful, defamatory, misleading, infringing, or harmful content.</li>
+    <li>Impersonate individuals or institutions.</li>
+    <li>Disrupt platform operations, probe security, or attempt unauthorised access.</li>
+    <li>Use the platform for fraud, misinformation, harassment, or coercion.</li>
+    <li>Upload malware, malicious links, or content designed to compromise systems.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2 class="h2">6. Content, IP, and Licensing</h2>
+  <p class="p">Users and institutions retain ownership of content they create or upload, subject to any rights granted to Questence to host, process, and display that content for platform operation and service delivery. Users must respect copyright and intellectual property rights.</p>
+</section>
+
+<section class="section">
+  <h2 class="h2">7. Institutional Use (Governance, Education, Corporate)</h2>
+  <div class="grid">
+    <div class="callout">
+      <h3 class="h2" style="margin:0 0 8px;">Government Institutions</h3>
+      <ul class="ul">
+        <li>Use must be limited to official, authorised training and collaboration purposes.</li>
+        <li>Do not upload classified/restricted information without lawful authorisation.</li>
+        <li>Users remain bound by public service rules, codes of conduct, and oath obligations.</li>
+      </ul>
+      <p class="small">Institutional admins manage access controls, approvals, and compliance with internal ICT/security policies.</p>
+    </div>
+
+    <div class="callout">
+      <h3 class="h2" style="margin:0 0 8px;">Educational & Training Institutions</h3>
+      <ul class="ul">
+        <li>Students and instructors must comply with academic regulations and assessment rules.</li>
+        <li>Institutions are responsible for content accuracy, instructor authorisation, and appeals.</li>
+        <li>Certification/award authority remains with the institution.</li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <h3 class="h2" style="margin:0 0 8px;">Corporate & Private Sector</h3>
+      <ul class="ul">
+        <li>Employees/contractors must comply with company policies and confidentiality obligations.</li>
+        <li>Do not disclose trade secrets or proprietary information without authorisation.</li>
+        <li>Organisations control training requirements and internal reporting.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="h2">8. Suspension & Termination</h2>
+  <p class="p">Questence may suspend or terminate access where these Terms are violated, subject to applicable laws and fair process. Institutions may also request suspension of users under their domain in line with internal policy.</p>
+</section>
+
+<section class="section">
+  <h2 class="h2">9. Changes to These Terms</h2>
+  <p class="p">We may update these Terms to reflect operational, legal, or security changes. Where appropriate, you will be notified through the platform or via your institution.</p>
+</section>
+      </div>
+    </div>
+
+    <div id="panelPrivacy" role="tabpanel" aria-labelledby="tabPrivacy" class="tabpanel">
+      <div class="card">
+        <section class="section">
+  <h2 class="h2">1. Legal Basis</h2>
+  <p class="p">This Privacy Policy is issued in alignment with the <strong>Nigerian Data Protection Act (NDPA) 2023</strong> and applicable data protection regulations and guidance. Where an institutional client operates additional privacy rules, those rules may apply in addition to this Policy.</p>
+</section>
+
+<section class="section">
+  <h2 class="h2">2. Data We Collect</h2>
+  <ul class="ul">
+    <li><strong>Identity data:</strong> name, email, institutional affiliation, role and permissions.</li>
+    <li><strong>Usage data:</strong> course progress, participation, assessment attempts/scores (where applicable), activity logs.</li>
+    <li><strong>Communication data:</strong> discussion posts, messages, meeting participation records (where enabled).</li>
+    <li><strong>Technical data:</strong> device type, browser, IP address, timestamps, security events.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2 class="h2">3. Why We Process Personal Data</h2>
+  <p class="p">We process personal data to:</p>
+  <ul class="ul">
+    <li>Provide and administer platform services (learning, meetings, collaboration, knowledge base).</li>
+    <li>Manage identity, access controls, and institutional permissions.</li>
+    <li>Deliver certifications and learning records where enabled by your institution.</li>
+    <li>Maintain platform security, prevent abuse, and ensure operational integrity.</li>
+    <li>Comply with applicable legal obligations and lawful requests.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2 class="h2">4. Storage, Security & Retention</h2>
+  <p class="p">We use reasonable organisational and technical measures to protect data, including access controls, logging, and secure storage. Data retention depends on institutional needs, legal requirements, and the purpose for which data was collected.</p>
+  <div class="callout" style="margin-top: 12px;">
+    <p class="p" style="margin:0;"><strong>Security note:</strong> Users should protect their account credentials and promptly report suspected compromise to their administrator.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="h2">5. Data Sharing</h2>
+  <p class="p">We do not sell personal data. Data may be shared:</p>
+  <ul class="ul">
+    <li>With service providers under confidentiality and security obligations (for hosting, email delivery, analytics, etc.).</li>
+    <li>With your institution’s authorised administrators for legitimate educational/organisational purposes.</li>
+    <li>Where required by Nigerian law, court order, or lawful request by competent authorities.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2 class="h2">6. Your Rights</h2>
+  <p class="p">Subject to applicable law, you may have rights to request access, correction, deletion, and other controls over your data. You may also lodge a complaint with the Nigeria Data Protection Commission (NDPC) where applicable.</p>
+</section>
+
+<section class="section">
+  <h2 class="h2">7. Institution-Specific Data Handling</h2>
+  <div class="grid">
+    <div class="callout">
+      <h3 class="h2" style="margin:0 0 8px;">Government Deployments</h3>
+      <p class="p">Data is processed for official purposes defined by the institution. Access may be governed by role, rank, department, and internal ICT/security rules. Disclosure may occur where required by court order or lawful authority. NDPA lawful exemptions applicable to public authorities may apply.</p>
+    </div>
+
+    <div class="callout">
+      <h3 class="h2" style="margin:0 0 8px;">Educational Deployments</h3>
+      <p class="p">Learner records (grades, attendance, assessment outcomes) are processed as education records. Access is restricted to authorised instructors and administrators. Data is not shared outside the institution except where required by law, necessary for verification, or authorised by the learner or institution.</p>
+    </div>
+
+    <div class="callout">
+      <h3 class="h2" style="margin:0 0 8px;">Corporate Deployments</h3>
+      <p class="p">Employee learning data may be processed for training, compliance, and professional development. Access is limited to authorised company administrators. Retention may follow employment, contractual, and regulatory requirements.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="h2">8. Cross-Border Transfers</h2>
+  <p class="p">Where data is processed or stored outside Nigeria (for example, via cloud infrastructure), we implement appropriate safeguards consistent with NDPA requirements and contractual obligations, as applicable.</p>
+</section>
+
+<section class="section">
+  <h2 class="h2">9. Updates to This Policy</h2>
+  <p class="p">We may update this Privacy Policy to reflect legal, operational, or security changes. Significant changes will be communicated through the platform or via your institution where appropriate.</p>
+</section>
+      </div>
+    </div>
+
+    <div id="panelHonour" role="tabpanel" aria-labelledby="tabHonour" class="tabpanel">
+      <div class="card">
+        <section class="section">
+  <h2 class="h2">1. Principle of Integrity</h2>
+  <p class="p">All users must act with honesty, professionalism, and respect in all Questence activities, including learning, meetings, discussions, assessments, and content creation.</p>
+</section>
+
+<section class="section">
+  <h2 class="h2">2. Academic & Professional Conduct</h2>
+  <p class="p">Users must not:</p>
+  <ul class="ul">
+    <li>Plagiarise or submit another person’s work as their own.</li>
+    <li>Cheat in assessments or manipulate assessment conditions.</li>
+    <li>Impersonate another user or falsify records (attendance, completion, certifications).</li>
+    <li>Misrepresent qualifications, achievements, or institutional authority.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2 class="h2">3. Respectful Engagement</h2>
+  <ul class="ul">
+    <li>Communicate respectfully in discussions and meetings.</li>
+    <li>Avoid harassment, hate speech, threats, or discriminatory content.</li>
+    <li>Respect cultural, professional, and institutional diversity.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2 class="h2">4. Confidentiality</h2>
+  <p class="p">Users must respect confidential materials and sensitive discussions. Do not share restricted documents, personal data, or institutional information beyond authorised audiences.</p>
+</section>
+
+<section class="section">
+  <h2 class="h2">5. Institution-Specific Honour Clauses</h2>
+  <div class="grid">
+    <div class="callout">
+      <h3 class="h2" style="margin:0 0 8px;">Government (Public Service Conduct)</h3>
+      <p class="p">Users must uphold integrity, neutrality, and professionalism and avoid political misuse of the platform. Confidentiality obligations and public trust standards apply. Misconduct may trigger institutional disciplinary processes and lawful referral where applicable.</p>
+    </div>
+
+    <div class="callout">
+      <h3 class="h2" style="margin:0 0 8px;">Education (Academic Integrity)</h3>
+      <p class="p">Students and instructors must avoid plagiarism, impersonation, or assessment manipulation. Institutions may nullify assessments, revoke certificates, and apply academic sanctions in line with their regulations.</p>
+    </div>
+
+    <div class="callout">
+      <h3 class="h2" style="margin:0 0 8px;">Corporate (Professional Ethics)</h3>
+      <p class="p">Users must avoid falsification of training records and maintain professional conduct. Violations may result in platform restriction and employer disciplinary action, including contractual or legal consequences.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="h2">6. Violations & Enforcement</h2>
+  <p class="p">Breaches of this Honour Code may result in warnings, suspension, certificate revocation (where applicable), institutional notification, and legal action where required by law.</p>
+</section>
+
+<section class="section">
+  <h2 class="h2">7. Reporting Concerns</h2>
+  <p class="p">If you suspect misconduct, report it to your institutional administrator or through the Questence reporting channel designated for your deployment.</p>
+</section>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>Legal Hub • Last updated: January 03, 2026 • Federal Republic of Nigeria</div>
+      <div class="links">
+        <a href="#legal">Legal</a>
+        <a href="#terms">Terms</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#honour">Honour Code</a>
+      </div>
+    </div>
+  </main>
+
+  
+<script>
+(function(){
+  const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+  const search = document.getElementById('hubSearch');
+  const clearBtn = document.getElementById('hubClear');
+  const status = document.getElementById('hubStatus');
+
+  function setActiveTab(id, focusBtn=false){
+    tabButtons.forEach(btn=>{
+      const selected = btn.getAttribute('aria-controls') === id;
+      btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+      btn.tabIndex = selected ? 0 : -1;
+      if(selected && focusBtn) btn.focus();
+    });
+    panels.forEach(p=>{
+      p.classList.toggle('active', p.id === id);
+    });
+    // Update hash
+    const map = {panelLegal:'legal', panelTerms:'terms', panelPrivacy:'privacy', panelHonour:'honour'};
+    const key = map[id] || 'legal';
+    history.replaceState(null, '', '#' + key);
+    // Re-run search to filter highlights within visible panel
+    applySearch();
+  }
+
+  function applySearch(){
+    const q = (search.value || '').trim();
+    const activePanel = document.querySelector('[role="tabpanel"].active');
+    // Reset previous highlights in all panels
+    panels.forEach(panel=>{
+      panel.querySelectorAll('[data-orig-html]').forEach(el=>{
+        el.innerHTML = el.getAttribute('data-orig-html');
+        el.removeAttribute('data-orig-html');
+      });
+    });
+
+    if(!q){
+      status.textContent = 'Showing all content.';
+      return;
+    }
+    const words = q.split(/\s+/).filter(Boolean).slice(0, 8);
+    const re = new RegExp('(' + words.map(w=>escapeRegExp(w)).join('|') + ')', 'ig');
+
+    // Only search within active panel for speed and clarity
+    const searchable = activePanel.querySelectorAll('p, li, h2, h3');
+    let hits = 0;
+    searchable.forEach(el=>{
+      const html = el.innerHTML;
+      const text = el.textContent || '';
+      if(!text) return;
+      if(re.test(text)){
+        if(!el.hasAttribute('data-orig-html')) el.setAttribute('data-orig-html', html);
+        el.innerHTML = html.replace(re, '<span class="highlight">$1</span>');
+        hits += (text.match(re) || []).length;
+      }
+    });
+    status.textContent = hits ? ('Search hits: ' + hits + ' (in current tab)') : 'No matches in current tab.';
+  }
+
+  function escapeRegExp(str){
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  // Click handlers
+  tabButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=> setActiveTab(btn.getAttribute('aria-controls'), true));
+    btn.addEventListener('keydown', (e)=>{
+      const idx = tabButtons.indexOf(btn);
+      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        e.preventDefault();
+        const next = e.key === 'ArrowRight' ? (idx + 1) : (idx - 1);
+        const wrap = (next + tabButtons.length) % tabButtons.length;
+        setActiveTab(tabButtons[wrap].getAttribute('aria-controls'), true);
+      }
+    });
+  });
+
+  search.addEventListener('input', applySearch);
+  clearBtn.addEventListener('click', ()=>{
+    search.value = '';
+    applySearch();
+    search.focus();
+  });
+
+  // Initial tab from hash
+  const hash = (location.hash || '').replace('#','').toLowerCase();
+  const initial = hash === 'terms' ? 'panelTerms'
+                : hash === 'privacy' ? 'panelPrivacy'
+                : hash === 'honour' ? 'panelHonour'
+                : 'panelLegal';
+  setActiveTab(initial, false);
+  status.textContent = 'Showing all content.';
+})();
+</script>
+
+</body>
+</html>
