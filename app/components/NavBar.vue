@@ -96,9 +96,8 @@ const currentLang = ref("EN")
 
   border-radius: 999px;
 
-  background: transparent;
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(5px);
-
   border: 1px solid rgba(255, 255, 255, 0.08);
 
 
