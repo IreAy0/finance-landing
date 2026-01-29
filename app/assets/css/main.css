@@ -1,0 +1,53 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap");
+
+
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: "Public Sans", sans-serif;
+
+  --color-mint: #b2eda1;
+
+  --color-green-50: #effdf5;
+  --color-green-100: #d9fbe8;
+  --color-green-200: #b3f5d1;
+  --color-green-300: #75edae;
+  --color-green-400: #00dc82;
+  --color-green-500: #00c16a;
+  --color-green-600: #00a155;
+  --color-green-700: #007f45;
+  --color-green-800: #016538;
+  --color-green-900: #0a5331;
+  --color-green-950: #052e16;
+}
+
+html,
+body {
+  @apply bg-white text-black;
+  font-family: "DM Sans", sans-serif;
+}
+.container {
+  display: inline-block;
+  position: relative;
+  max-width: 1210px !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+
+.play-btn {
+  svg {
+    fill: #63a582;
+  }
+}
+
+#underline {
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: #B2EDA1;
+  transform: scaleX(0);
+  transform-origin: left;
+}
